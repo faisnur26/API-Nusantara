@@ -12,14 +12,15 @@ if (!$data) {
 } else {
     $getstatus = 1;
     $datauser = array(
-        'email' => $data->email,
-        'nama' => $data->nama,
-        'alamat' => $data->alamat,
-        'kota' => $data->kota,
-        'provinsi' => $data->provinsi,
-        'kodepos' => $data->kodepos,
-        'telp' => $data->telp,
-        'foto' => $data->foto,
+        'email' => $data->email ?? "",
+        'nama' => $data->nama ?? "",
+        'alamat' => $data->alamat ?? "",
+        'kota' => $data->kota ?? "",
+        'provinsi' => $data->provinsi ?? "",
+        'kodepos' => $data->kodepos ?? "",
+        'telp' => $data->telp ?? "",
+        'foto' => $data->foto ?? ""
     );
+    
 }
 echo json_encode(array('result' => $getstatus, 'data' => $datauser));

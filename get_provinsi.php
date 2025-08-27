@@ -13,7 +13,7 @@ curl_setopt_array($curl, array(
     CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
     CURLOPT_CUSTOMREQUEST => "GET",
     CURLOPT_HTTPHEADER => array(
-        "key: c57480d65f104bb51e6321baab411dcc"
+        "key: 1cd808cf0d4860e37e408753e0972cd6"
     ),
 ));
 

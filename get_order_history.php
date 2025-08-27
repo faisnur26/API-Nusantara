@@ -5,16 +5,14 @@ include 'koneksimysql.php';
 $response = ['success' => false, 'data' => [], 'message' => ''];
 
 try {
-    // Check if email parameter exists
     if (!isset($_GET['email'])) {
         throw new Exception('Email parameter is required');
     }
 
     $email = $_GET['email'];
 
-    // Get orders
     $stmt = $conn->prepare("
-        SELECT o.trans_id, o.tgl_order, o.total_bayar, o.status, 
+        SELECT o.trans_id, o.tgl_order, o.total_bayar, o.status, o.metodebayar,
                COUNT(od.kode_brg) as item_count
         FROM tbl_order o
         LEFT JOIN tbl_order_detail od ON o.trans_id = od.trans_id
@@ -33,7 +31,8 @@ try {
             'date' => $row['tgl_order'],
             'total' => $row['total_bayar'],
             'status' => $row['status'],
-            'item_count' => $row['item_count']
+            'item_count' => $row['item_count'],
+            'metodebayar' => (int)$row['metodebayar'] // 👈 penting!
         ];
     }
 
